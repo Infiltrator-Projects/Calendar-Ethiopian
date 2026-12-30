@@ -1,3 +1,5 @@
+> Historical notes for the previous implementation at `3070f8605678`. See the [current build and test](../README.md#build-and-test).
+
 # Ethiopian Amete Mihret Calendar — copy validation
 
 ## Completed checks

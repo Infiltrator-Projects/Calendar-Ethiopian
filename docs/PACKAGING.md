@@ -1,3 +1,5 @@
+> Historical notes for the previous implementation at `3070f8605678`. See the [current packaging](../README.md#packaging).
+
 # Ethiopian Amete Mihret Calendar packaging
 
 Version: `VERSION`. Package: `infiltrator-calendar-ethiopian`.
