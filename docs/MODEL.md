@@ -1,46 +1,9 @@
-# Ethiopian Amete Mihret Calendar — computational and historical model
+# Ethiopian Amete Mihret Calendar · model
 
-| Field | Value |
-| --- | --- |
-| Stable provider ID | `ethiopian` |
-| Resource kind | `calendar` |
-| Canonical compiled name | `Ethiopian Amete Mihret Calendar.so` |
-| Intended installation | `/System/Resources/Calendars/Ethiopian Amete Mihret Calendar.so` |
+[Complete reference](reference/README.md) · [Rebuild and test](reference/REBUILD.md) · [Coverage register](reference/COVERAGE.md)
 
-## Maintained model
+The Ethiopian year begins with Meskerem. Twelve regular months are followed by Pagumen. Amete Mihret counts the era of mercy. Amete Alem counts a creation era that is 5500 labels ahead at the same instant. The choice of era changes the year number without moving the intercalation. This resource uses Amete Mihret for positive underlying years.
 
-Ethiopian Amete Mihret chronology with thirteen months and its leap-year cycle.
+Epoch E is day 1724221, the first day of year 1 on the underlying count. Use A(Y)=E+365(Y−1)+floor(Y/4). Years congruent to 3 modulo 4 add a sixth day after the five epagomenal days. The cycle is 1461 days. The last day of the short period is obtained from the next year start minus one.
 
-## Historical scope / fidelity limitation
-
-**Implemented interpretation:** Ethiopian Amete Mihret arithmetic.
-
-**Fidelity boundary:** Specific Ethiopian era convention, not an interchangeable alias for Amete Alem.
-
-This is an account of the implemented model, not a claim that a particular mathematical projection was observed or officially used in every historical period. Where the source model uses approximations, retrospective continuation or external ICU/CLDR authorities, that distinction must remain explicit.
-
-## Observable behaviour
-
-The provider owns fields, localized formatting, period starts and navigation. Field extraction determines the supported date domain; every other operation must reject the same invalid input. Switching calendar presentation cannot rewrite canonical instants or event ordering.
-
-## Unsupported inputs and reproducibility
-
-Missing providers are unavailable; consumers must not substitute a different provider with a similar name. Malformed or out-of-range inputs must return an explicit failure without modifying outputs. Module metadata must convey its true ID and kind, independent of filename ordering.
-
-## Provenance
-
-The model and boundary above are documented from the current resource build map, Calendar model matrix and Common historical-fidelity audit. Independent qualification and unresolved limitations are now recorded in [the forensic audit](FORENSIC-AUDIT.md).
-
-- [Libraries/Common temporal sources](https://github.com/Infiltrator-Projects/Libraries/tree/main/resources/temporal)
-- [Current canonical build catalogue](https://github.com/Infiltrator-Projects/Libraries/blob/main/resources/temporal/Makefile)
-- [Calendar chronology and clock models](https://github.com/Infiltrator-Projects/Calendar/blob/main/docs/MODELS.md)
-- [Historical fidelity audit](https://github.com/Infiltrator-Projects/Libraries/blob/main/docs/TEMPORAL_HISTORICAL_FIDELITY.md)
-- [Temporal discovery and executable provider ABI](https://github.com/Infiltrator-Projects/Libraries/blob/main/docs/TEMPORAL_PROVIDERS.md)
-
-## Source copy status
-
-The model-specific implementation and required helpers are now copied into this repository. Its behaviour was compared with the original Common 1.19.78 provider; this adds copy-regression evidence, not a new independent historical audit. See [source provenance](../SOURCE.md) and [validation results](../VALIDATION-RESULTS.json). The original Common implementation remains in place.
-
-## Display and dependencies
-
-The module uses its own calculated fields for all five display formats. It uses GLib and the system C library, with no ICU build or runtime requirement. Month and era data are part of the provider. English is the fallback for calendar-specific names without a matching translation.
+Form twelve 30-day months and a thirteenth short period. The offset of a valid date is 30(M−1)+D−1. For decoding, find A(Y)≤J<A(Y+1) then divide J−A(Y) by 30. Add one to quotient and remainder to obtain month and day. Use Y with auxiliary 1 for positive years. For Y≤0 return Y+5500 with auxiliary 0. Check the era when reversing the mapping.
