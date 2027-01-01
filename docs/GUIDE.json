@@ -23,7 +23,6 @@
   "model": "The Amete Mihret arithmetic epoch is JDN 1724221. For year y, month m and day d, JDN = 1724221 - 1 + 365*(y-1) + floor(y/4) + 30*(m-1) + d. The inverse year is floor((4*(JDN-1724221)+1463)/1461). Month/day fields and period navigation refer to the same underlying day.",
   "limits": "Not interchangeable with the separate Amete Alem era or the Ethiopian clock convention. Gregorian correspondences shift over long historical ranges.",
   "sources": [
-    "https://www.etcal.net/months.html",
     "https://github.com/Infiltrator-Projects/Calendar-Ethiopian",
     "Model evidence: https://github.com/Infiltrator-Projects/Calendar-Ethiopian/blob/main/docs/MODEL.md",
     "Arithmetic implementation: https://github.com/Infiltrator-Projects/Calendar-Ethiopian/blob/main/src/calendars/engine/calendar-arithmetic-coptic.c"
