@@ -23,3 +23,7 @@ The portable resource is `build/Ethiopian Amete Mihret Calendar.so`. Use `make d
 ## Model boundary
 
 Calculate intercalation in the underlying count even where the displayed label is offset. Pagumen is an ordinary thirteenth period in the ABI. Years projected before the era are arithmetic continuations.
+
+## Installed files
+
+The portable and native packages install `/System/Libraries/Calendars/Ethiopian Amete Mihret.so` and `/System/Resources/Manuals/Calendars/Ethiopian Amete Mihret.pdf`. The package identifier remains `calendar-ethiopian`.
